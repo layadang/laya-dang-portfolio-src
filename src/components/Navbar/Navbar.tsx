@@ -1,7 +1,14 @@
+/**
+ * @file Navbar.tsx.
+ * @description Renders top "navigation" menu.
+ */
+
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
 import { faApple } from "@fortawesome/free-brands-svg-icons";
+
+import "./Navbar.css";
 
 const Navbar: React.FC = () => {
     return (
@@ -17,8 +24,6 @@ const Navbar: React.FC = () => {
                 <span className="menu-item">
                     <b>Laya's Portfolio</b>
                 </span>
-                <span className="menu-item">Welcome</span>
-                <span className="menu-item">Inspired By</span>
                 <span className="menu-item">Source Code</span>
                 <span className="menu-item">Help</span>
             </div>

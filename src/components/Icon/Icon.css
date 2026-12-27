@@ -1,0 +1,23 @@
+.icon {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    width: fit-content;
+    height: fit-content;
+}
+
+.icon_label {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--light-text-color);
+    paint-order: stroke fill;
+}
+
+.icon img {
+    width: 75px;
+    height: auto;
+}
