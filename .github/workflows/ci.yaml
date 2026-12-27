@@ -1,0 +1,17 @@
+name: ci
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    environment: deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: voidzero-dev/setup-vp@v1.23.1
+        with:
+          node-version: "26"
+          cache: true
+      - run: vp install && vp check && vp test && vp build
