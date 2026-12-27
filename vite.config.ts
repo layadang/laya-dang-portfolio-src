@@ -1,17 +1,28 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig, lazyPlugins } from "vite-plus";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-    plugins: [react()],
-    server: {
-        port: 3000,
-        strictPort: true
+  staged: {
+    "*": "vp check --fix",
+  },
+  fmt: {},
+  lint: {
+    rules: {
+      "vite-plus/prefer-vite-plus-imports": "error",
+      "vite-plus/vitest-matcher-types": "error",
     },
-    preview: {
-        port: 3001,
-    },
-    build: {
-        outDir: 'build',
-    },
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    options: { typeAware: true, typeCheck: true },
+  },
+  plugins: lazyPlugins(() => [react()]),
+  server: {
+    port: 3000,
+    strictPort: true,
+  },
+  preview: {
+    port: 3001,
+  },
+  build: {
+    outDir: "build",
+  },
 });
-

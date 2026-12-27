@@ -1,7 +1,7 @@
-import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faVolumeHigh } from '@fortawesome/free-solid-svg-icons';
-import { faApple } from '@fortawesome/free-brands-svg-icons';
+import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
+import { faApple } from "@fortawesome/free-brands-svg-icons";
 
 const Navbar: React.FC = () => {
   return (
@@ -20,11 +20,7 @@ const Navbar: React.FC = () => {
       </div>
       <div className="navbar-right">
         <span className="menu-item menu-icon">
-          <FontAwesomeIcon
-            icon={faVolumeHigh}
-            className="navbar-icon"
-            size="lg"
-          />
+          <FontAwesomeIcon icon={faVolumeHigh} className="navbar-icon" size="lg" />
         </span>
         <span className="menu-item">Sat 22 Nov 12:54 PM</span>
       </div>
