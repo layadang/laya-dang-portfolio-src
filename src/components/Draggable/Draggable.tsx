@@ -1,6 +1,12 @@
-// src/components/common/Draggable.tsx
+/**
+ * @file Draggable.tsx.
+ * @description Wrapper for react-draggable component.
+ */
+
 import React from "react";
 import Draggable from "react-draggable";
+
+import "./Draggable.css";
 
 interface DraggableProps {
     children: React.ReactNode;
