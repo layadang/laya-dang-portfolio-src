@@ -3,7 +3,7 @@
  * @description Renders "music" icon.
  */
 
-import Icon, { IconType } from "../Icon";
+import Icon, { IconType } from "../Icon/Icon";
 
 function Music(): React.JSX.Element {
     const musicIcon: IconType = {

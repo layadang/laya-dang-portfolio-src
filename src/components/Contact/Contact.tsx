@@ -3,7 +3,7 @@
  * @description Renders "contact card" icon.
  */
 
-import Icon, { IconType } from "../Icon";
+import Icon, { IconType } from "../Icon/Icon";
 
 function Contact(): React.JSX.Element {
     const contactIcon: IconType = {

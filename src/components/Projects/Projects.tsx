@@ -3,17 +3,17 @@
  * @description Renders "mail" icon.
  */
 
-import Icon, { IconType } from "../Icon";
+import Icon, { IconType } from "../Icon/Icon";
 
-function Media(): React.JSX.Element {
+function Projects(): React.JSX.Element {
     const mediaIcon: IconType = {
-        id: "media",
+        id: "projects",
         fileName: "folder",
-        label: "media",
+        label: "projects",
         defaultPosition: {
-            // Top left-ish
-            x: 1321,
-            y: -150,
+            // Top right-ish
+            x: 1330,
+            y: -70,
         },
     };
     return (
@@ -23,4 +23,4 @@ function Media(): React.JSX.Element {
     );
 }
 
-export default Media;
+export default Projects;

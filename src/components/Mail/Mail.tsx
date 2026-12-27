@@ -3,7 +3,7 @@
  * @description Renders "mail" icon.
  */
 
-import Icon, { IconType } from "../Icon";
+import Icon, { IconType } from "../Icon/Icon";
 
 function Mail(): React.JSX.Element {
     const mailIcon: IconType = {
