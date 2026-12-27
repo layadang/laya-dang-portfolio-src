@@ -10,7 +10,8 @@ import "./Icon.css";
 
 export interface IconType {
     id: string;
-    name: string;
+    fileName: string;
+    label: string;
     defaultPosition: {
         x: number;
         y: number;
@@ -23,11 +24,11 @@ function Icon({ icon }: { icon: IconType }): React.JSX.Element {
             <DraggableComponent defaultPosition={icon.defaultPosition}>
                 <div className="icon">
                     <img
-                        src={`/app-icons/${icon.id}.png`}
-                        alt={icon.name}
+                        src={`icons/app-icons/${icon.fileName}.svg`}
+                        alt={icon.label}
                         draggable="false"
                     />
-                    <span className="icon_label">{icon.name}</span>
+                    <span className="icon-label">{icon.label}</span>
                 </div>
             </DraggableComponent>
         </>

@@ -10,8 +10,8 @@
     height: fit-content;
 }
 
-.icon_label {
-    font-size: 20px;
+.icon-label {
+    font-size: 1rem;
     font-weight: 500;
     color: var(--light-text-color);
     paint-order: stroke fill;
