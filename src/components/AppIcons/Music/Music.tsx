@@ -1,44 +1,51 @@
 /**
- * @file Mail.tsx.
- * @description Renders "mail" icon.
+ * @file music.tsx.
+ * @description Renders "music" icon.
  */
 
 import { Activity, useState } from "react";
-import Icon, { IconType } from "../Icon/Icon";
-import Window from "../Window/Window";
+import Icon, { IconType } from "../../Icon/Icon";
+import Window from "../../Window/Window";
 
-function Mail(): React.JSX.Element {
+function Music(): React.JSX.Element {
     const [openWindow, setOpenWindow] = useState(false);
 
-    const mailIcon: IconType = {
-        id: "mail",
-        fileName: "mail",
-        label: "email",
+    const musicIcon: IconType = {
+        id: "music",
+        fileName: "music",
+        label: "music",
         defaultPosition: {
-            // Top left-ish
-            x: 200,
-            y: 200,
+            // Bottom left-ish
+            x: 10,
+            y: 675,
         },
     };
+
+    const defaultWindowPosition = {
+        x: 0,
+        y: 600,
+    };
+
     return (
         <>
             <Activity mode={openWindow ? "visible" : "hidden"}>
                 <Window
                     onClose={() => setOpenWindow(false)}
-                    title="send me an email"
+                    title="music"
                     width="500px"
+                    defaultPosition={defaultWindowPosition}
                 >
-                    <div className="mail-content">
+                    <div className="music-content">
                         this component is under construction...
                     </div>
                 </Window>{" "}
             </Activity>
             <Icon
-                icon={mailIcon}
+                icon={musicIcon}
                 onClick={() => setOpenWindow((prev) => !prev)}
             />
         </>
     );
 }
 
-export default Mail;
+export default Music;

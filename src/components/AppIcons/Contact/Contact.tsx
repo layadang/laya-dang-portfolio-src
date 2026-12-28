@@ -4,8 +4,8 @@
  */
 
 import { Activity, useState } from "react";
-import Icon, { IconType } from "../Icon/Icon";
-import Window from "../Window/Window";
+import Icon, { IconType } from "../../Icon/Icon";
+import Window from "../../Window/Window";
 
 import "./Contact.css";
 

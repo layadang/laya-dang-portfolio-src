@@ -4,40 +4,48 @@
  */
 
 import { Activity, useState } from "react";
-import Icon, { IconType } from "../Icon/Icon";
-import Window from "../Window/Window";
+import Icon, { IconType } from "../../Icon/Icon";
+import Window from "../../Window/Window";
 
-function Media(): React.JSX.Element {
+function Mail(): React.JSX.Element {
     const [openWindow, setOpenWindow] = useState(false);
 
-    const mediaIcon: IconType = {
-        id: "media",
-        fileName: "folder",
-        label: "media",
+    const mailIcon: IconType = {
+        id: "mail",
+        fileName: "mail",
+        label: "email",
         defaultPosition: {
-            x: 1000,
-            y: 250,
+            // Top left-ish
+            x: 100,
+            y: 100,
         },
     };
+
+    const defaultWindowPosition = {
+        x: 200,
+        y: 250,
+    };
+
     return (
         <>
             <Activity mode={openWindow ? "visible" : "hidden"}>
                 <Window
                     onClose={() => setOpenWindow(false)}
-                    title="media"
-                    width="800px"
+                    title="send me an email"
+                    width="500px"
+                    defaultPosition={defaultWindowPosition}
                 >
-                    <div className="media-content">
+                    <div className="mail-content">
                         this component is under construction...
                     </div>
                 </Window>{" "}
             </Activity>
             <Icon
-                icon={mediaIcon}
+                icon={mailIcon}
                 onClick={() => setOpenWindow((prev) => !prev)}
             />
         </>
     );
 }
 
-export default Media;
+export default Mail;

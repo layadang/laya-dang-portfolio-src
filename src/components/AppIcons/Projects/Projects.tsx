@@ -4,8 +4,8 @@
  */
 
 import { Activity, useState } from "react";
-import Icon, { IconType } from "../Icon/Icon";
-import Window from "../Window/Window";
+import Icon, { IconType } from "../../Icon/Icon";
+import Window from "../../Window/Window";
 
 function Projects(): React.JSX.Element {
     const [openWindow, setOpenWindow] = useState(false);
@@ -19,6 +19,12 @@ function Projects(): React.JSX.Element {
             y: 70,
         },
     };
+
+    const defaultWindowPosition = {
+        x: 200,
+        y: 200,
+    };
+
     return (
         <>
             <Activity mode={openWindow ? "visible" : "hidden"}>
@@ -26,6 +32,7 @@ function Projects(): React.JSX.Element {
                     onClose={() => setOpenWindow(false)}
                     title="projects"
                     width="750px"
+                    defaultPosition={defaultWindowPosition}
                 >
                     <div className="projects-content">
                         this component is under construction...
