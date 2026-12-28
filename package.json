@@ -18,6 +18,7 @@
         "@types/jest": "^30.0.0",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
+        "modern-normalize": "^3.0.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-draggable": "^5.0.0"

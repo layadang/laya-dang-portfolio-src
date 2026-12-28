@@ -3,11 +3,29 @@
  * @description Renders top "navigation" menu.
  */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import "./Navbar.css";
 
-const Navbar: React.FC = () => {
+function Navbar(): React.JSX.Element {
+    const [dateTime, setDateTime] = useState(new Date());
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setDateTime(new Date());
+        }, 1000);
+        return () => clearInterval(timer);
+    }, []);
+
+    const formatDate = (date: Date) => {
+        const weekday = date.toLocaleDateString("en-US", { weekday: "short" });
+        const day = date.toLocaleDateString("en-US", { day: "2-digit" });
+        const month = date.toLocaleDateString("en-US", { month: "short" });
+        const time = date.toLocaleTimeString("en-US", {
+            hour12: true,
+        });
+        return `${weekday} ${day} ${month} ${time}`.toLowerCase();
+    };
+
     return (
         <nav className="navbar">
             <div className="navbar-left">
@@ -24,10 +42,10 @@ const Navbar: React.FC = () => {
                 <span className="menu-item menu-icon">
                     <img src="icons/volume.svg" />
                 </span>
-                <span className="menu-item">sat 22 nov 12:54 pm</span>
+                <span className="menu-item">{formatDate(dateTime)}</span>
             </div>
         </nav>
     );
-};
+}
 
 export default Navbar;

@@ -1,0 +1,28 @@
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-card p {
+    margin: 0;
+    padding: 0;
+    color: var(--light-text-color);
+}
+
+.contact-card a {
+    margin: 0;
+    padding: 0;
+    color: var(--light-text-color);
+}
+
+.contact-line {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.contact-line img {
+    width: 1rem;
+    height: auto;
+}
