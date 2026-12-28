@@ -17,7 +17,6 @@ interface WindowProps {
         y: number;
     };
 }
-
 function Window({
     onClose,
     title = "Untitled Window",
@@ -46,10 +45,11 @@ function Window({
                             onClick={onClose}
                             aria-label="Close window"
                         >
-                            <img src="icons/close.svg" />
+                            <img src="icons/close.svg" alt="" />
                         </button>
                         <span className="title">{title}</span>
                     </div>
+
                     <div className="content">{children}</div>
                 </div>
             </div>

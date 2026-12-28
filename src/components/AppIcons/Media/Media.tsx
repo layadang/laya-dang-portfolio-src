@@ -1,6 +1,6 @@
 /**
- * @file Mail.tsx.
- * @description Renders "mail" icon.
+ * @file Media.tsx.
+ * @description Renders "media" icon.
  */
 
 import { Activity, useState } from "react";

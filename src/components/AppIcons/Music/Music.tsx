@@ -1,5 +1,5 @@
 /**
- * @file music.tsx.
+ * @file Music.tsx.
  * @description Renders "music" icon.
  */
 
