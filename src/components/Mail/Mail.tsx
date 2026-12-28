@@ -3,9 +3,13 @@
  * @description Renders "mail" icon.
  */
 
+import { Activity, useState } from "react";
 import Icon, { IconType } from "../Icon/Icon";
+import Window from "../Window/Window";
 
 function Mail(): React.JSX.Element {
+    const [openWindow, setOpenWindow] = useState(false);
+
     const mailIcon: IconType = {
         id: "mail",
         fileName: "mail",
@@ -18,7 +22,21 @@ function Mail(): React.JSX.Element {
     };
     return (
         <>
-            <Icon icon={mailIcon} />
+            <Activity mode={openWindow ? "visible" : "hidden"}>
+                <Window
+                    onClose={() => setOpenWindow(false)}
+                    title="send me an email"
+                    width="500px"
+                >
+                    <div className="mail-content">
+                        this component is under construction...
+                    </div>
+                </Window>{" "}
+            </Activity>
+            <Icon
+                icon={mailIcon}
+                onClick={() => setOpenWindow((prev) => !prev)}
+            />
         </>
     );
 }

@@ -3,9 +3,13 @@
  * @description Renders "music" icon.
  */
 
+import { Activity, useState } from "react";
 import Icon, { IconType } from "../Icon/Icon";
+import Window from "../Window/Window";
 
 function Music(): React.JSX.Element {
+    const [openWindow, setOpenWindow] = useState(false);
+
     const musicIcon: IconType = {
         id: "music",
         fileName: "music",
@@ -18,7 +22,21 @@ function Music(): React.JSX.Element {
     };
     return (
         <>
-            <Icon icon={musicIcon} />
+            <Activity mode={openWindow ? "visible" : "hidden"}>
+                <Window
+                    onClose={() => setOpenWindow(false)}
+                    title="music"
+                    width="500px"
+                >
+                    <div className="music-content">
+                        this component is under construction...
+                    </div>
+                </Window>{" "}
+            </Activity>
+            <Icon
+                icon={musicIcon}
+                onClick={() => setOpenWindow((prev) => !prev)}
+            />
         </>
     );
 }

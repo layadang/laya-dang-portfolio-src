@@ -3,9 +3,13 @@
  * @description Renders "mail" icon.
  */
 
+import { Activity, useState } from "react";
 import Icon, { IconType } from "../Icon/Icon";
+import Window from "../Window/Window";
 
 function Projects(): React.JSX.Element {
+    const [openWindow, setOpenWindow] = useState(false);
+
     const mediaIcon: IconType = {
         id: "projects",
         fileName: "folder",
@@ -17,7 +21,21 @@ function Projects(): React.JSX.Element {
     };
     return (
         <>
-            <Icon icon={mediaIcon} />
+            <Activity mode={openWindow ? "visible" : "hidden"}>
+                <Window
+                    onClose={() => setOpenWindow(false)}
+                    title="projects"
+                    width="750px"
+                >
+                    <div className="projects-content">
+                        this component is under construction...
+                    </div>
+                </Window>{" "}
+            </Activity>
+            <Icon
+                icon={mediaIcon}
+                onClick={() => setOpenWindow((prev) => !prev)}
+            />
         </>
     );
 }

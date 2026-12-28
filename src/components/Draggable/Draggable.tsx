@@ -14,19 +14,38 @@ interface DraggableProps {
     defaultPosition: { x: number; y: number };
 }
 
-const DraggableComponent: React.FC<DraggableProps> = ({
+function DraggableComponent({
     name,
     children,
     defaultPosition,
-}) => {
-    const nodeRef = useRef(null);
+    bringToFront = false,
+}: DraggableProps & { bringToFront?: boolean }): React.JSX.Element {
+    const nodeRef = useRef<HTMLDivElement>(null);
+
+    const handleStart = () => {
+        if (bringToFront && nodeRef.current) {
+            nodeRef.current.style.zIndex = "10000";
+        }
+    };
+
+    const handleStop = () => {
+        if (bringToFront && nodeRef.current) {
+            nodeRef.current.style.zIndex = "";
+        }
+    };
+
     return (
-        <Draggable defaultPosition={defaultPosition} nodeRef={nodeRef}>
+        <Draggable
+            defaultPosition={defaultPosition}
+            nodeRef={nodeRef}
+            onStart={handleStart}
+            onStop={handleStop}
+        >
             <div className={`${name} draggable`} ref={nodeRef}>
                 {children}
             </div>
         </Draggable>
     );
-};
+}
 
 export default DraggableComponent;

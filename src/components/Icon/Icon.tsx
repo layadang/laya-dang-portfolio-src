@@ -3,7 +3,7 @@
  * @description Generic component to render a single app icon.
  */
 
-import React from "react";
+import React, { useRef } from "react";
 import DraggableComponent from "../Draggable/Draggable";
 
 import "./Icon.css";
@@ -25,19 +25,31 @@ function Icon({
     icon: IconType;
     onClick?: () => void;
 }): React.JSX.Element {
+    const moved = useRef(false);
     return (
-        <>
-            <DraggableComponent defaultPosition={icon.defaultPosition}>
-                <div className="icon" onClick={onClick}>
-                    <img
-                        src={`icons/app-icons/${icon.fileName}.svg`}
-                        alt={icon.label}
-                        draggable="false"
-                    />
-                    <span className="icon-label">{icon.label}</span>
-                </div>
-            </DraggableComponent>
-        </>
+        <DraggableComponent defaultPosition={icon.defaultPosition}>
+            <div
+                className="icon"
+                onMouseDown={() => {
+                    moved.current = false;
+                }}
+                onMouseMove={() => {
+                    moved.current = true;
+                }}
+                onClick={() => {
+                    if (!moved.current) {
+                        onClick?.();
+                    }
+                }}
+            >
+                <img
+                    src={`icons/app-icons/${icon.fileName}.svg`}
+                    alt={icon.label}
+                    draggable="false"
+                />
+                <span className="icon-label">{icon.label}</span>
+            </div>
+        </DraggableComponent>
     );
 }
 

@@ -29,7 +29,11 @@ function Window({
     },
 }: WindowProps) {
     return (
-        <DraggableComponent name="window" defaultPosition={defaultPosition}>
+        <DraggableComponent
+            name="window"
+            defaultPosition={defaultPosition}
+            bringToFront
+        >
             <div className="overlay" style={{ minWidth: width }}>
                 <div
                     className="window-popup"
