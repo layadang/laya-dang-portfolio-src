@@ -11,9 +11,8 @@ function Media(): React.JSX.Element {
         fileName: "folder",
         label: "media",
         defaultPosition: {
-            // Top right-ish
-            x: 1321,
-            y: -150,
+            x: 1000,
+            y: 250,
         },
     };
     return (

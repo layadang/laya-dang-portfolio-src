@@ -12,8 +12,8 @@ function Music(): React.JSX.Element {
         label: "music",
         defaultPosition: {
             // Bottom left-ish
-            x: 100,
-            y: 350,
+            x: 10,
+            y: 675,
         },
     };
     return (

@@ -11,9 +11,8 @@ function Projects(): React.JSX.Element {
         fileName: "folder",
         label: "projects",
         defaultPosition: {
-            // Top right-ish
-            x: 1330,
-            y: -70,
+            x: 1000,
+            y: 70,
         },
     };
     return (

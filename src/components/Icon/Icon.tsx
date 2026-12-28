@@ -18,11 +18,17 @@ export interface IconType {
     };
 }
 
-function Icon({ icon }: { icon: IconType }): React.JSX.Element {
+function Icon({
+    icon,
+    onClick,
+}: {
+    icon: IconType;
+    onClick?: () => void;
+}): React.JSX.Element {
     return (
         <>
             <DraggableComponent defaultPosition={icon.defaultPosition}>
-                <div className="icon">
+                <div className="icon" onClick={onClick}>
                     <img
                         src={`icons/app-icons/${icon.fileName}.svg`}
                         alt={icon.label}

@@ -3,24 +3,26 @@
  * @description Wrapper for react-draggable component.
  */
 
-import React from "react";
+import React, { useRef } from "react";
 import Draggable from "react-draggable";
 
 import "./Draggable.css";
 
 interface DraggableProps {
+    name?: string;
     children: React.ReactNode;
     defaultPosition: { x: number; y: number };
 }
 
 const DraggableComponent: React.FC<DraggableProps> = ({
+    name,
     children,
     defaultPosition,
 }) => {
-    const nodeRef = React.useRef(null);
+    const nodeRef = useRef(null);
     return (
         <Draggable defaultPosition={defaultPosition} nodeRef={nodeRef}>
-            <div className="draggable" ref={nodeRef}>
+            <div className={`${name} draggable`} ref={nodeRef}>
                 {children}
             </div>
         </Draggable>
