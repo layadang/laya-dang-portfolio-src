@@ -1,6 +1,6 @@
 .navbar {
     width: 100%;
-    border-bottom: none;
+    box-sizing: border-box;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -11,6 +11,8 @@
     position: fixed;
     top: 0;
     left: 0;
+    z-index: 1000;
+    min-height: 42px;
 }
 
 .navbar::after {
@@ -24,32 +26,107 @@
         repeat-x;
 }
 
-.navbar-left {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-}
-
+.navbar-left,
 .navbar-right {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
+}
+
+.navbar-left {
+    gap: 20px;
+}
+
+.navbar-right {
     gap: 10px;
-    margin-right: 20px;
 }
 
 .menu-item {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
 }
 
 .menu-icon img {
     height: 1rem;
     width: auto;
+    display: block;
+}
+
+.mobile-date {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .navbar {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .navbar-left {
+        gap: 14px;
+    }
+
+    .navbar-right {
+        gap: 8px;
+        margin-right: 5px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .navbar {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+        min-height: 40px;
+    }
+
+    .navbar-left {
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .portfolio-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .desktop-only,
+    .desktop-date {
+        display: none;
+    }
+
+    .mobile-date {
+        display: flex;
+        font-size: 0.8rem;
+    }
+
+    .navbar-right {
+        gap: 8px;
+        margin-right: 0;
+        flex-shrink: 0;
+    }
+
+    .menu-icon img {
+        height: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .navbar {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .navbar-left {
+        gap: 7px;
+    }
+
+    .navbar-right {
+        gap: 5px;
+    }
+
+    .mobile-date {
+        font-size: 0.7rem;
+    }
 }

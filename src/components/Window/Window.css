@@ -1,24 +1,10 @@
-.window.draggable {
-    z-index: 999;
-}
-
-.overlay {
-    width: 100%;
-    min-width: 600px;
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .window-popup {
     display: inline-block;
     border: 2px solid #000000;
     border-radius: 2% 6% 5% 4% / 1% 1% 2% 4%;
     background: #ffffff;
     position: relative;
+    touch-action: none;
 
     &::before {
         content: "";

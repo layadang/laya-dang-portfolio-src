@@ -3,57 +3,92 @@
  * @description Generic window component
  */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./Window.css";
-import DraggableComponent from "../Draggable/Draggable";
+import { useDraggable } from "@dnd-kit/react";
 
 interface WindowProps {
     onClose: () => void;
-    title?: string;
+    id: string;
+    title: string;
     children: React.ReactNode;
     width?: string;
-    defaultPosition?: {
-        x: number;
-        y: number;
-    };
+    position: { x: number; y: number };
 }
+
 function Window({
     onClose,
-    title = "Untitled Window",
+    id,
+    title,
     children,
     width = "600px",
-    defaultPosition = {
-        x: 400,
-        y: 400,
-    },
+    position,
 }: WindowProps) {
-    return (
-        <DraggableComponent
-            name="window"
-            defaultPosition={defaultPosition}
-            bringToFront
-        >
-            <div className="overlay" style={{ minWidth: width }}>
-                <div
-                    className="window-popup"
-                    style={{ minWidth: width }}
-                    aria-label={title}
-                >
-                    <div className="titlebar">
-                        <button
-                            className="close"
-                            onClick={onClose}
-                            aria-label="Close window"
-                        >
-                            <img src="icons/close.svg" alt="" />
-                        </button>
-                        <span className="title">{title}</span>
-                    </div>
+    const elementRef = React.useRef<HTMLDivElement | null>(null);
 
-                    <div className="content">{children}</div>
-                </div>
+    const { ref, isDragging } = useDraggable({
+        id: `${id}-window`,
+    });
+
+    const [size, setSize] = React.useState({ width: 0, height: 0 });
+
+    const setRefs = React.useCallback(
+        (element: HTMLDivElement | null) => {
+            elementRef.current = element;
+            ref(element);
+        },
+        [ref],
+    );
+
+    useEffect(() => {
+        const element = elementRef.current;
+        if (!element) return;
+
+        const observer = new ResizeObserver(([entry]) => {
+            setSize({
+                width: entry.borderBoxSize[0].inlineSize,
+                height: entry.borderBoxSize[0].blockSize,
+            });
+        });
+
+        observer.observe(element);
+
+        return () => observer.disconnect();
+    }, []);
+
+    const x = Math.max(0, Math.min(position.x, window.innerWidth - size.width));
+
+    const y = Math.max(
+        0,
+        Math.min(position.y, window.innerHeight - size.height),
+    );
+
+    return (
+        <div
+            ref={setRefs}
+            className="window-popup"
+            style={{
+                minWidth: width,
+                position: "fixed",
+                left: x,
+                top: y,
+                zIndex: isDragging ? 1000 : 10,
+            }}
+            aria-label={title}
+        >
+            <div className="titlebar">
+                <button
+                    className="close"
+                    onClick={onClose}
+                    aria-label="Close window"
+                >
+                    <img src="icons/close.svg" alt="" />
+                </button>
+                <span className="title">{title}</span>
             </div>
-        </DraggableComponent>
+
+            <div className="content">{children}</div>
+        </div>
     );
 }
 
