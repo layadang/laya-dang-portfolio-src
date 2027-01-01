@@ -17,60 +17,102 @@ import { DragDropProvider } from "@dnd-kit/react";
 type Position = { x: number; y: number };
 
 interface DesktopIcon {
-  id: string;
-  Component: React.ElementType;
-  defaultPosition: Position;
+    id: string;
+    Component: React.ElementType;
+    defaultPosition: {
+        icon: Position;
+        window: Position;
+    };
 }
 
-const ICONS: DesktopIcon[] = [
-  { id: "contact", Component: Contact, defaultPosition: { x: 1250, y: 700 } },
-  { id: "mail", Component: Mail, defaultPosition: { x: 200, y: 200 } },
-  { id: "music", Component: Music, defaultPosition: { x: 20, y: 180 } },
-  { id: "media", Component: Media, defaultPosition: { x: 10, y: 675 } },
-  { id: "projects", Component: Projects, defaultPosition: { x: 1000, y: 70 } },
+const APPS: DesktopIcon[] = [
+    {
+        id: "contact",
+        Component: Contact,
+        defaultPosition: {
+            icon: { x: 1250, y: 700 },
+            window: { x: 100, y: 100 },
+        },
+    },
+    {
+        id: "mail",
+        Component: Mail,
+        defaultPosition: {
+            icon: { x: 200, y: 200 },
+            window: { x: 100, y: 100 },
+        },
+    },
+    {
+        id: "music",
+        Component: Music,
+        defaultPosition: {
+            icon: { x: 20, y: 180 },
+            window: { x: 100, y: 100 },
+        },
+    },
+    {
+        id: "media",
+        Component: Media,
+        defaultPosition: {
+            icon: { x: 10, y: 675 },
+            window: { x: 100, y: 100 },
+        },
+    },
+    {
+        id: "projects",
+        Component: Projects,
+        defaultPosition: {
+            icon: { x: 1000, y: 70 },
+            window: { x: 100, y: 100 },
+        },
+    },
 ];
 
 export function Desktop(): React.JSX.Element {
-
     const [positions, setPositions] = useState<
-        Record<string, { x: number; y: number }>
+        Record<string, { icon: Position; window: Position }>
     >(() =>
-        Object.fromEntries(
-            ICONS.map((icon) => [icon.id, icon.defaultPosition])
-        )
+        Object.fromEntries(APPS.map((app) => [app.id, app.defaultPosition])),
     );
+
+    const handleDragEnd = (event: any) => {
+        const { operation } = event;
+
+        if (!operation || !operation.position || !operation.source?.id) return;
+
+        const id = String(operation.source.id);
+        const [appId, type] = id.split("-");
+
+        if (!positions[appId]) return;
+
+        if (type !== "icon" && type !== "window") return;
+
+        setPositions((prev) => ({
+            ...prev,
+            [appId]: {
+                ...prev[appId],
+                [type]: {
+                    x: prev[appId][type].x + operation.transform.x,
+                    y: prev[appId][type].y + operation.transform.y,
+                },
+            },
+        }));
+    };
 
     return (
         <div className="desktop">
-            <DragDropProvider
-            onDragEnd={(event) => {
-                console.log("DRAG END")
-                const { operation } = event;
-                console.log(operation)
-                // console.log(JSON.stringify(positions))
-
-                if (!operation || !operation.position || !operation.source?.id) return;
-                const id = String(operation.source.id);
-                console.log("1 laya", id)
-                if (!ICONS.some((icon) => icon.id === id)) return;
-
-                setPositions((prev) => ({
-                    ...prev,
-                    [id]: {
-                    x: prev[id].x + operation.transform.x,
-                    y: prev[id].y + operation.transform.y,
-                    },
-                }));
-            }}
-            >
+            <DragDropProvider onDragEnd={handleDragEnd}>
                 <Navbar />
-                {ICONS.map((Icon) => {
-                    console.log(Icon.id, positions[Icon.id])
-                    return <Icon.Component key={Icon.id} position={positions[Icon.id]}/>
-                })}
+
+                {APPS.map((App) => (
+                    <App.Component
+                        key={App.id}
+                        id={App.id}
+                        position={positions[App.id]}
+                    />
+                ))}
             </DragDropProvider>
         </div>
     );
 }
-
 export default Desktop;

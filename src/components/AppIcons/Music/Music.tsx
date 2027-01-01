@@ -7,7 +7,14 @@ import { Activity, useState } from "react";
 import Icon, { IconType } from "../../Icon/Icon";
 import Window from "../../Window/Window";
 
-function Music({position}: {position: { x: number; y: number };}): React.JSX.Element {
+function Music({
+    position,
+}: {
+    position: {
+        icon: { x: number; y: number };
+        window: { x: number; y: number };
+    };
+}): React.JSX.Element {
     const [openWindow, setOpenWindow] = useState(false);
 
     const musicIcon: IconType = {
@@ -16,19 +23,15 @@ function Music({position}: {position: { x: number; y: number };}): React.JSX.Ele
         label: "music",
     };
 
-    const defaultWindowPosition = {
-        x: 0,
-        y: 600,
-    };
-
     return (
         <>
             <Activity mode={openWindow ? "visible" : "hidden"}>
                 <Window
                     onClose={() => setOpenWindow(false)}
+                    id="music"
                     title="music"
                     width="500px"
-                    defaultPosition={defaultWindowPosition}
+                    position={position.window}
                 >
                     <div className="music-content">
                         this component is under construction...
@@ -38,7 +41,7 @@ function Music({position}: {position: { x: number; y: number };}): React.JSX.Ele
             <Icon
                 icon={musicIcon}
                 onClick={() => setOpenWindow((prev) => !prev)}
-                position={position}
+                position={position.icon}
             />
         </>
     );

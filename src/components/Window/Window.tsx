@@ -5,55 +5,54 @@
 
 import React from "react";
 import "./Window.css";
-import DraggableComponent from "../Draggable/Draggable";
+import { useDraggable } from "@dnd-kit/react";
 
 interface WindowProps {
     onClose: () => void;
-    title?: string;
+    id: string;
+    title: string;
     children: React.ReactNode;
     width?: string;
-    defaultPosition?: {
-        x: number;
-        y: number;
-    };
+    position: { x: number; y: number };
 }
 function Window({
     onClose,
-    title = "Untitled Window",
+    id,
+    title,
     children,
     width = "600px",
-    defaultPosition = {
-        x: 400,
-        y: 400,
-    },
+    position,
 }: WindowProps) {
-    return (
-        <DraggableComponent
-            id={`${title.toLocaleLowerCase().replaceAll(" ", "-")}-window`}
-            defaultPosition={defaultPosition}
-            bringToFront
-        >
-            {/* <div className="overlay" style={{ minWidth: width }}> */}
-            <div
-                className="window-popup"
-                style={{ minWidth: width }}
-                aria-label={title}
-            >
-                <div className="titlebar">
-                    <button
-                        className="close"
-                        onClick={onClose}
-                        aria-label="Close window"
-                    >
-                        <img src="icons/close.svg" alt="" />
-                    </button>
-                    <span className="title">{title}</span>
-                </div>
+    const { ref, isDragging } = useDraggable({
+        id: `${id}-window`,
+    });
 
-                <div className="content">{children}</div>
+    return (
+        <div
+            ref={ref}
+            className="window-popup"
+            style={{
+                minWidth: width,
+                position: "absolute",
+                left: position.x,
+                top: position.y,
+                zIndex: isDragging ? 1000 : 10,
+            }}
+            aria-label={title}
+        >
+            <div className="titlebar">
+                <button
+                    className="close"
+                    onClick={onClose}
+                    aria-label="Close window"
+                >
+                    <img src="icons/close.svg" alt="" />
+                </button>
+                <span className="title">{title}</span>
             </div>
-            {/* </div> */}
-        </DraggableComponent>
+
+            <div className="content">{children}</div>
+        </div>
     );
 }
 

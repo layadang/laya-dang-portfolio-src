@@ -9,7 +9,14 @@ import Window from "../../Window/Window";
 
 import "./Contact.css";
 
-function Contact({position}: {position: { x: number; y: number };}): React.JSX.Element {
+function Contact({
+    position,
+}: {
+    position: {
+        icon: { x: number; y: number };
+        window: { x: number; y: number };
+    };
+}): React.JSX.Element {
     // Opened by default
     const [openWindow, setOpenWindow] = useState(true);
     const contactIcon: IconType = {
@@ -18,20 +25,15 @@ function Contact({position}: {position: { x: number; y: number };}): React.JSX.E
         label: "me",
     };
 
-    const defaultWindowPosition = {
-        x: 1000,
-        y: 650,
-    };
-
     return (
         <>
             <Activity mode={openWindow ? "visible" : "hidden"}>
                 <Window
                     onClose={() => setOpenWindow(false)}
-                    defaultPosition={defaultWindowPosition}
                     id="contact"
                     title="contact me"
                     width="400px"
+                    position={position.window}
                 >
                     <div className="contact-card">
                         <div>
@@ -66,7 +68,7 @@ function Contact({position}: {position: { x: number; y: number };}): React.JSX.E
             <Icon
                 icon={contactIcon}
                 onClick={() => setOpenWindow((prev) => !prev)}
-                position={position}
+                position={position.icon}
             />
         </>
     );

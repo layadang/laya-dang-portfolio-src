@@ -7,7 +7,14 @@ import { Activity, useState } from "react";
 import Icon, { IconType } from "../../Icon/Icon";
 import Window from "../../Window/Window";
 
-function Media({position}: {position: { x: number; y: number };}): React.JSX.Element {
+function Media({
+    position,
+}: {
+    position: {
+        icon: { x: number; y: number };
+        window: { x: number; y: number };
+    };
+}): React.JSX.Element {
     const [openWindow, setOpenWindow] = useState(false);
 
     const mediaIcon: IconType = {
@@ -16,19 +23,15 @@ function Media({position}: {position: { x: number; y: number };}): React.JSX.Ele
         label: "media",
     };
 
-    const defaultWindowPosition = {
-        x: 200,
-        y: 400,
-    };
-
     return (
         <>
             <Activity mode={openWindow ? "visible" : "hidden"}>
                 <Window
                     onClose={() => setOpenWindow(false)}
+                    id="media"
                     title="media"
                     width="800px"
-                    defaultPosition={defaultWindowPosition}
+                    position={position.window}
                 >
                     <div className="media-content">
                         this component is under construction...
@@ -38,7 +41,7 @@ function Media({position}: {position: { x: number; y: number };}): React.JSX.Ele
             <Icon
                 icon={mediaIcon}
                 onClick={() => setOpenWindow((prev) => !prev)}
-                position={position}
+                position={position.icon}
             />
         </>
     );

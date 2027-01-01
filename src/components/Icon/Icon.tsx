@@ -3,7 +3,7 @@
  * @description Generic component to render a single app icon.
  */
 
-import React, { useState } from "react";
+import React from "react";
 import { useDraggable } from "@dnd-kit/react";
 
 import "./Icon.css";
@@ -14,20 +14,16 @@ export interface IconType {
     label: string;
 }
 
-function Icon({
-    icon,
-    onClick,
-    position,
-}: {
+interface IconProps {
     icon: IconType;
     onClick?: () => void;
-    position?: {x: number, y: number}
-}): React.JSX.Element {
-    // const [position, setPosition] = useState(icon.defaultPosition);
+    position: { x: number; y: number };
+}
+
+function Icon({ icon, onClick, position }: IconProps): React.JSX.Element {
     const { ref, isDragging } = useDraggable({
-        id: icon.id,
+        id: `${icon.id}-icon`,
     });
-    console.log("here", position)
 
     return (
         <button
@@ -40,8 +36,8 @@ function Icon({
             }}
             style={{
                 position: "absolute",
-                left: position?.x,
-                top: position?.y,
+                left: position.x,
+                top: position.y,
                 cursor: isDragging ? "grabbing" : "grab",
             }}
         >
