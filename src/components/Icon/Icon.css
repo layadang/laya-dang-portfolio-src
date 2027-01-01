@@ -11,6 +11,7 @@
     cursor: pointer;
     background: none;
     border: none;
+    touch-action: none;
 }
 
 .icon-label {

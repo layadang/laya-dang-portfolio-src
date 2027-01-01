@@ -31,7 +31,7 @@ const APPS: DesktopIcon[] = [
         Component: Contact,
         defaultPosition: {
             icon: { x: 1250, y: 700 },
-            window: { x: 100, y: 100 },
+            window: { x: 1000, y: 400 },
         },
     },
     {
@@ -46,7 +46,7 @@ const APPS: DesktopIcon[] = [
         id: "music",
         Component: Music,
         defaultPosition: {
-            icon: { x: 20, y: 180 },
+            icon: { x: 20, y: 400 },
             window: { x: 100, y: 100 },
         },
     },
@@ -54,7 +54,7 @@ const APPS: DesktopIcon[] = [
         id: "media",
         Component: Media,
         defaultPosition: {
-            icon: { x: 10, y: 675 },
+            icon: { x: 1250, y: 250 },
             window: { x: 100, y: 100 },
         },
     },
@@ -62,18 +62,37 @@ const APPS: DesktopIcon[] = [
         id: "projects",
         Component: Projects,
         defaultPosition: {
-            icon: { x: 1000, y: 70 },
+            icon: { x: 1150, y: 70 },
             window: { x: 100, y: 100 },
         },
     },
 ];
 
-export function Desktop(): React.JSX.Element {
-    const [positions, setPositions] = useState<
-        Record<string, { icon: Position; window: Position }>
-    >(() =>
-        Object.fromEntries(APPS.map((app) => [app.id, app.defaultPosition])),
+const clampPosition = (
+    position: Position,
+    width: number,
+    height: number,
+): Position => ({
+    x: Math.max(0, Math.min(position.x, window.innerWidth - width)),
+    y: Math.max(0, Math.min(position.y, window.innerHeight - height)),
+});
+
+const getInitialPositions = () =>
+    Object.fromEntries(
+        APPS.map((app) => [
+            app.id,
+            {
+                icon: clampPosition(app.defaultPosition.icon, 75, 75),
+                window: clampPosition(app.defaultPosition.window, 0, 0),
+            },
+        ]),
     );
+
+export function Desktop(): React.JSX.Element {
+    const [positions, setPositions] =
+        useState<Record<string, { icon: Position; window: Position }>>(
+            getInitialPositions,
+        );
 
     const handleDragEnd = (event: any) => {
         const { operation } = event;
@@ -84,17 +103,20 @@ export function Desktop(): React.JSX.Element {
         const [appId, type] = id.split("-");
 
         if (!positions[appId]) return;
-
         if (type !== "icon" && type !== "window") return;
 
         setPositions((prev) => ({
             ...prev,
             [appId]: {
                 ...prev[appId],
-                [type]: {
-                    x: prev[appId][type].x + operation.transform.x,
-                    y: prev[appId][type].y + operation.transform.y,
-                },
+                [type]: clampPosition(
+                    {
+                        x: prev[appId][type].x + operation.transform.x,
+                        y: prev[appId][type].y + operation.transform.y,
+                    },
+                    type === "icon" ? 75 : 0,
+                    type === "icon" ? 75 : 0,
+                ),
             },
         }));
     };
@@ -115,4 +137,5 @@ export function Desktop(): React.JSX.Element {
         </div>
     );
 }
+
 export default Desktop;
