@@ -3,8 +3,8 @@
  * @description Generic component to render a single app icon.
  */
 
-import React, { useRef } from "react";
-import DraggableComponent from "../Draggable/Draggable";
+import React, { useState } from "react";
+import { useDraggable } from "@dnd-kit/react";
 
 import "./Icon.css";
 
@@ -12,44 +12,46 @@ export interface IconType {
     id: string;
     fileName: string;
     label: string;
-    defaultPosition: {
-        x: number;
-        y: number;
-    };
 }
 
 function Icon({
     icon,
     onClick,
+    position,
 }: {
     icon: IconType;
     onClick?: () => void;
+    position?: {x: number, y: number}
 }): React.JSX.Element {
-    const moved = useRef(false);
+    // const [position, setPosition] = useState(icon.defaultPosition);
+    const { ref, isDragging } = useDraggable({
+        id: icon.id,
+    });
+    console.log("here", position)
+
     return (
-        <DraggableComponent defaultPosition={icon.defaultPosition}>
-            <div
-                className="icon"
-                onMouseDown={() => {
-                    moved.current = false;
-                }}
-                onMouseMove={() => {
-                    moved.current = true;
-                }}
-                onClick={() => {
-                    if (!moved.current) {
-                        onClick?.();
-                    }
-                }}
-            >
-                <img
-                    src={`icons/app-icons/${icon.fileName}.svg`}
-                    alt={icon.label}
-                    draggable="false"
-                />
-                <span className="icon-label">{icon.label}</span>
-            </div>
-        </DraggableComponent>
+        <button
+            ref={ref}
+            className="icon"
+            onClick={() => {
+                if (!isDragging) {
+                    onClick?.();
+                }
+            }}
+            style={{
+                position: "absolute",
+                left: position?.x,
+                top: position?.y,
+                cursor: isDragging ? "grabbing" : "grab",
+            }}
+        >
+            <img
+                src={`icons/app-icons/${icon.fileName}.svg`}
+                alt={icon.label}
+                draggable={false}
+            />
+            <span className="icon-label">{icon.label}</span>
+        </button>
     );
 }
 

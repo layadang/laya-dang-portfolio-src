@@ -7,17 +7,13 @@ import { Activity, useState } from "react";
 import Icon, { IconType } from "../../Icon/Icon";
 import Window from "../../Window/Window";
 
-function Media(): React.JSX.Element {
+function Media({position}: {position: { x: number; y: number };}): React.JSX.Element {
     const [openWindow, setOpenWindow] = useState(false);
 
     const mediaIcon: IconType = {
         id: "media",
         fileName: "folder",
         label: "media",
-        defaultPosition: {
-            x: 1000,
-            y: 250,
-        },
     };
 
     const defaultWindowPosition = {
@@ -42,6 +38,7 @@ function Media(): React.JSX.Element {
             <Icon
                 icon={mediaIcon}
                 onClick={() => setOpenWindow((prev) => !prev)}
+                position={position}
             />
         </>
     );

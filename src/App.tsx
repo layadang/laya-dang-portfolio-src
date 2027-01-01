@@ -2,12 +2,8 @@
 import React from "react";
 import Desktop from "./components/Desktop/Desktop";
 
-const App: React.FC = () => {
-    return (
-        <div className="app-background">
-            <Desktop />
-        </div>
-    );
-};
+export function App(): React.JSX.Element {
+    return <Desktop />;
+}
 
 export default App;

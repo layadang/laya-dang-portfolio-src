@@ -9,19 +9,15 @@ import Window from "../../Window/Window";
 
 import "./Contact.css";
 
-function Contact(): React.JSX.Element {
+function Contact({position}: {position: { x: number; y: number };}): React.JSX.Element {
     // Opened by default
     const [openWindow, setOpenWindow] = useState(true);
     const contactIcon: IconType = {
         id: "contact",
         fileName: "contact",
         label: "me",
-        defaultPosition: {
-            // Bottom right-ish
-            x: 1250,
-            y: 700,
-        },
     };
+
     const defaultWindowPosition = {
         x: 1000,
         y: 650,
@@ -33,6 +29,7 @@ function Contact(): React.JSX.Element {
                 <Window
                     onClose={() => setOpenWindow(false)}
                     defaultPosition={defaultWindowPosition}
+                    id="contact"
                     title="contact me"
                     width="400px"
                 >
@@ -69,6 +66,7 @@ function Contact(): React.JSX.Element {
             <Icon
                 icon={contactIcon}
                 onClick={() => setOpenWindow((prev) => !prev)}
+                position={position}
             />
         </>
     );

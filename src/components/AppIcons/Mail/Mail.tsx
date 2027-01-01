@@ -7,24 +7,21 @@ import { Activity, useState } from "react";
 import Icon, { IconType } from "../../Icon/Icon";
 import Window from "../../Window/Window";
 
-function Mail(): React.JSX.Element {
+function Mail({position}: {position: { x: number; y: number }}): React.JSX.Element {
     const [openWindow, setOpenWindow] = useState(false);
 
     const mailIcon: IconType = {
         id: "mail",
         fileName: "mail",
         label: "email",
-        defaultPosition: {
-            // Top left-ish
-            x: 100,
-            y: 100,
-        },
     };
 
     const defaultWindowPosition = {
         x: 200,
         y: 250,
     };
+
+    console.log("here 2", position)
 
     return (
         <>
@@ -43,6 +40,7 @@ function Mail(): React.JSX.Element {
             <Icon
                 icon={mailIcon}
                 onClick={() => setOpenWindow((prev) => !prev)}
+                position={position}
             />
         </>
     );

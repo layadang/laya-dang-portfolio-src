@@ -29,30 +29,30 @@ function Window({
 }: WindowProps) {
     return (
         <DraggableComponent
-            name="window"
+            id={`${title.toLocaleLowerCase().replaceAll(" ", "-")}-window`}
             defaultPosition={defaultPosition}
             bringToFront
         >
-            <div className="overlay" style={{ minWidth: width }}>
-                <div
-                    className="window-popup"
-                    style={{ minWidth: width }}
-                    aria-label={title}
-                >
-                    <div className="titlebar">
-                        <button
-                            className="close"
-                            onClick={onClose}
-                            aria-label="Close window"
-                        >
-                            <img src="icons/close.svg" alt="" />
-                        </button>
-                        <span className="title">{title}</span>
-                    </div>
-
-                    <div className="content">{children}</div>
+            {/* <div className="overlay" style={{ minWidth: width }}> */}
+            <div
+                className="window-popup"
+                style={{ minWidth: width }}
+                aria-label={title}
+            >
+                <div className="titlebar">
+                    <button
+                        className="close"
+                        onClick={onClose}
+                        aria-label="Close window"
+                    >
+                        <img src="icons/close.svg" alt="" />
+                    </button>
+                    <span className="title">{title}</span>
                 </div>
+
+                <div className="content">{children}</div>
             </div>
+            {/* </div> */}
         </DraggableComponent>
     );
 }

@@ -3,8 +3,9 @@
  * @description Wrapper for react-draggable component.
  */
 
-import React, { useRef } from "react";
-import Draggable from "react-draggable";
+import React from "react";
+// import Draggable from "react-draggable";
+import { useDraggable } from "@dnd-kit/react";
 
 import "./Draggable.css";
 
@@ -12,6 +13,8 @@ interface DraggableProps {
     name?: string;
     children: React.ReactNode;
     defaultPosition: { x: number; y: number };
+    bringToFront?: boolean;
+    id: string;
 }
 
 function DraggableComponent({
@@ -19,32 +22,28 @@ function DraggableComponent({
     children,
     defaultPosition,
     bringToFront = false,
-}: DraggableProps & { bringToFront?: boolean }): React.JSX.Element {
-    const nodeRef = useRef<HTMLDivElement>(null);
+    id,
+}: DraggableProps): React.JSX.Element {
+    const { ref, isDragging } = useDraggable({
+        id,
+    });
 
-    const handleStart = () => {
-        if (bringToFront && nodeRef.current) {
-            nodeRef.current.style.zIndex = "10000";
-        }
-    };
-
-    const handleStop = () => {
-        if (bringToFront && nodeRef.current) {
-            nodeRef.current.style.zIndex = "";
-        }
+    const style: React.CSSProperties = {
+        position: "absolute",
+        left: defaultPosition.x,
+        top: defaultPosition.y,
+        // zIndex: bringToFront && isDragging ? 9999 : undefined,
     };
 
     return (
-        <Draggable
-            defaultPosition={defaultPosition}
-            nodeRef={nodeRef}
-            onStart={handleStart}
-            onStop={handleStop}
+        <div
+            ref={ref}
+            className={`${name ?? ""} draggable`}
+            style={style}
+            data-dragging={isDragging}
         >
-            <div className={`${name} draggable`} ref={nodeRef}>
-                {children}
-            </div>
-        </Draggable>
+            {children}
+        </div>
     );
 }
 

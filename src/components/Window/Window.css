@@ -2,7 +2,7 @@
     z-index: 999;
 }
 
-.overlay {
+/* .overlay {
     width: 100%;
     min-width: 600px;
     position: fixed;
@@ -11,7 +11,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-}
+} */
 
 .window-popup {
     display: inline-block;
